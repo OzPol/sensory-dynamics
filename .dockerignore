@@ -1,0 +1,6 @@
+**
+!sensory_dynamics/
+!sensory_dynamics/**
+!configs/
+!configs/**
+**/__pycache__/

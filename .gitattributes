@@ -1,0 +1,3 @@
+site/data/source/*.tsv -text -whitespace
+site/data/source/erp-core-license.txt -text -whitespace
+site/assets/fonts/*-OFL.txt -text -whitespace

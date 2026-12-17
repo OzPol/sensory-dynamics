@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\title{Identifying Neural Responses to Sensory Perturbations}
+\author{Ozlem Polat}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sensory perturbations provide a controlled input for characterizing changes in
+electroencephalographic responses. This project develops and validates methods
+for estimating the timing, magnitude, and reliability of perturbation-evoked
+responses under variation in stimulus context and acquisition quality.
+Published event-marked EEG provides an initial benchmark. Separate archival
+datasets support analysis of protocol-specific responses in cognitive aging.
+\end{abstract}
+
+\section{Model and objectives}
+
+Let $u_0(t)$ be the reference stimulus, $P_p$ a perturbation, and
+$u_p(t)=P_p[u_0](t)$ the resulting stimulus. For EEG channels $y$ at lag $\tau$
+after an event, with stimulus context $c$, the initial estimand is
+\begin{equation}
+\Delta_p(\tau,c) =
+\mathbb{E}\left[y(\tau)\mid P_p,c\right] -
+\mathbb{E}\left[y(\tau)\mid P_0,c\right],
+\end{equation}
+where $P_0$ denotes the reference condition. The project compares condition
+averages with regularized temporal response estimators when the experimental
+design supports that comparison~\cite{crosse2016}.
+
+\section{Planned validation}
+
+ERP CORE supplies the initial benchmark for event parsing, epoching, and
+across-participant reproducibility~\cite{kappenman2021}. The auditory task
+changes both tone intensity and probability. The corresponding effect is
+interpreted as a contrast between those two conditions. Timing simulations
+and acquisition tests will assess the effect of offset, jitter, noise, and
+missing channels on estimated responses.
+
+Visual and olfactory archives support distinct perturbation contrasts in
+older adults with and without cognitive impairment~\cite{visualarchive,olfactoryarchive}.
+Each analysis will document participant and protocol covariates, uncertainty,
+and the degree of replication possible within the available recordings.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,31 @@
+name: Research CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: make PYTHON=python test demo overleaf
+      - run: |
+          cmp runs/synthetic/waveforms.csv site/data/synthetic/waveforms.csv
+          cmp runs/synthetic/summary.json site/data/synthetic/summary.json
+      - run: docker build -t sensory-dynamics .
+      - run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/runs:/app/runs" sensory-dynamics --config configs/synthetic.toml --output runs/docker
+          cmp runs/synthetic/waveforms.csv runs/docker/waveforms.csv
+          cmp runs/synthetic/summary.json runs/docker/summary.json
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: sensory-dynamics-site
+          path: site/

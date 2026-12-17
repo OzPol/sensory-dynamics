@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sensory Dynamics is a reproducible EEG research project on responses to controlled changes in sensory input.">
+  <title>Sensory Dynamics · Ozlem Polat</title>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">∿</span>Sensory Dynamics</a>
+      <nav aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#results">Results</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#software">Software</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20.8 14.2A8.7 8.7 0 0 1 9.8 3.2 8.8 8.8 0 1 0 20.8 14.2Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Sensory <em>Dynamics.</em></h1>
+        <p>Measure how controlled changes in sensory input affect the timing, amplitude, and reliability of neural responses.</p>
+        <div class="actions">
+          <a class="button primary" href="#results">Explore results</a>
+          <a class="button" href="#software">Software documentation</a>
+        </div>
+      </div>
+      <figure class="preview panel" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">Auditory response at Fz</h2>
+          <span class="mono">ERP CORE · 1.1.1</span>
+        </div>
+        <div class="chart-surface">
+          <canvas id="hero-plot" role="img" aria-label="Rare-minus-frequent waveform for ERP CORE participant 001"></canvas>
+        </div>
+        <figcaption class="panel-footer">
+          <span>Rare − frequent · one recording</span>
+          <a href="data/erp-core-mmn/waveforms.csv" download>CSV ↓</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="research-heading">Research design</h2>
+          <p>Time-lock EEG to an input, estimate the change in response, and test its sensitivity to recording and analysis choices.</p>
+        </div>
+        <a class="text-link" href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/PROJECT-PLAN.md">Research plan →</a>
+      </div>
+      <ol class="flow" aria-label="Research workflow">
+        <li><a href="#datasets"><strong>Define the contrast</strong><span>Stimulus, event timing, and experimental context</span></a></li>
+        <li><a href="#software"><strong>Estimate the response</strong><span>Baseline-corrected epochs and condition averages</span></a></li>
+        <li><a href="#results"><strong>Check reproducibility</strong><span>Known-signal recovery and an archival EEG benchmark</span></a></li>
+      </ol>
+      <div class="research-links">
+        <a href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/ATLAS.md">Research atlas →</a>
+        <a href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/READING-LOG.md">Reading log →</a>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="results-heading">Waveform explorer</h2>
+          <p>Compare the ERP CORE participant example with a synthetic experiment whose latency and amplitude are known.</p>
+        </div>
+      </div>
+      <div class="explorer panel">
+        <div class="explorer-bar">
+          <div class="study-tabs" role="tablist" aria-label="EEG examples">
+            <button type="button" id="erp-tab" role="tab" aria-controls="plot-panel" aria-selected="true" data-study="erp-core-mmn">ERP CORE</button>
+            <button type="button" id="synthetic-tab" role="tab" aria-controls="plot-panel" aria-selected="false" tabindex="-1" data-study="synthetic">Synthetic</button>
+          </div>
+          <label class="plot-control" for="trace-mode">Show
+            <select id="trace-mode">
+              <option value="difference">Difference</option>
+              <option value="conditions">Conditions</option>
+              <option value="all">All traces</option>
+            </select>
+          </label>
+        </div>
+        <div id="plot-panel" role="tabpanel" aria-labelledby="erp-tab" class="explorer-body">
+          <figure class="main-plot">
+            <canvas id="main-plot" role="img" aria-label="EEG condition and difference waveforms"></canvas>
+            <div id="trace-legend" class="trace-legend" aria-label="Trace legend"></div>
+            <div class="time-control">
+              <label for="time-cursor">Time cursor</label>
+              <input id="time-cursor" type="range" min="0" max="1" value="0" disabled>
+            </div>
+            <output class="cursor-readout mono" id="cursor-readout" for="time-cursor"></output>
+          </figure>
+          <aside class="plot-details" aria-label="Recording and analysis details">
+            <h3 id="study-heading">ERP CORE</h3>
+            <dl id="study-metrics"></dl>
+            <p id="study-note">A descriptive condition contrast for one recording.</p>
+            <p id="plot-error" class="error" hidden>Waveforms could not be loaded. The archived CSV and run summary are available below.</p>
+            <div class="research-links">
+              <a id="study-csv" href="data/erp-core-mmn/waveforms.csv" download>Waveforms CSV ↓</a>
+              <a id="study-json" href="data/erp-core-mmn/summary.json">Run summary →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <details class="method-note">
+        <summary>Interpretation and preprocessing</summary>
+        <p>The ERP CORE tones differ in both level and frequency of occurrence. The plot shows the resulting combined contrast for one participant. The published example uses average EEG reference, 0.1–30 Hz filtering, pre-event baseline correction, and a 150 µV peak-to-peak rejection threshold at Fz.</p>
+        <p><a href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/experiments/EXP-002-ERP-CORE.md">Experiment record and source attribution →</a></p>
+      </details>
+    </section>
+
+    <section class="section" id="datasets" aria-labelledby="datasets-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="datasets-heading">Public datasets</h2>
+          <p>Versioned source records, downloadable excerpts, and the inputs used for the auditory benchmark.</p>
+        </div>
+        <a class="text-link" href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/DATASETS.md">Data inventory →</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="mono">Auditory · nm000132 · v1.1.1</p>
+          <h3>ERP CORE</h3>
+          <p>Event-marked EEG from 40 neurotypical adults. The frequency-of-occurrence and level contrast is illustrated for one participant.</p>
+          <div class="research-links"><a href="https://doi.org/10.82901/nemar.nm000132">Full archive ↗</a><a href="data/source/erp-core-sub-001-events.tsv" download>Event table ↓</a><a href="data/source/erp-core-inputs.json">Input checksums →</a></div>
+        </article>
+        <article class="card">
+          <p class="mono">Visual · ds006036 · v1.0.6</p>
+          <h3>Photic stimulation EEG</h3>
+          <p>Periodic visual input in older controls and participants with Alzheimer’s disease or frontotemporal dementia.</p>
+          <div class="research-links"><a href="https://doi.org/10.18112/openneuro.ds006036.v1.0.6">Full archive ↗</a><a href="data/source/ds006036-sub-001-events.tsv" download>Event table ↓</a></div>
+        </article>
+        <article class="card">
+          <p class="mono">Olfactory · sgzbgwjfkr · v1</p>
+          <h3>Olfactory stimulus EEG</h3>
+          <p>Four recorded channels during odor presentation in 35 older participants with and without cognitive impairment.</p>
+          <div class="research-links"><a href="https://doi.org/10.17632/sgzbgwjfkr.1">Full archive ↗</a><a href="data/source/olfactory-record.json">Dataset record →</a></div>
+        </article>
+        <article class="card">
+          <p class="mono">Resting EEG · ds004504 · v1.0.8</p>
+          <h3>Eyes-closed EEG</h3>
+          <p>Resting recordings from the corresponding Alzheimer’s, frontotemporal dementia, and healthy control cohorts.</p>
+          <div class="research-links"><a href="https://doi.org/10.18112/openneuro.ds004504.v1.0.8">Full archive ↗</a><a href="data/source/ds004504-sub-001-channels.tsv" download>Channel table ↓</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="software" aria-labelledby="software-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="software-heading">Research software</h2>
+          <p>Python tools for epoch alignment, baseline correction, condition contrasts, and export of reproducible results.</p>
+        </div>
+        <a class="text-link" href="https://github.com/OzPol/sensory-dynamics">GitHub repository →</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Reproduce the benchmarks</h3>
+          <p>Run the synthetic benchmark with Python 3.14. The ERP CORE analysis includes an input downloader, source checksums, and a recorded preprocessing specification.</p>
+          <pre><code>make test demo</code></pre>
+          <div class="research-links"><a href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/docs/REPRODUCIBILITY.md">Software documentation →</a></div>
+        </article>
+        <article class="card">
+          <h3>Acquisition and timing</h3>
+          <p>The current pipeline reports event-locked waveforms and trial counts. The acquisition workstream specifies the measured onset, jitter, and channel-quality checks needed for a portable system.</p>
+          <div class="research-links"><a href="https://github.com/OzPol/sensory-dynamics/blob/HEAD/research/ROADMAP.md">Development roadmap →</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Ozlem Polat · Sensory Dynamics</span>
+      <nav aria-label="Related sites"><a href="https://ozpol.github.io/">Research Atlas</a><a href="https://ozpol.github.io/mastering-neuroscience/">Mastering Neuroscience</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
