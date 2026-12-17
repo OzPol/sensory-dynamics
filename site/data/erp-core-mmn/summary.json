@@ -1,0 +1,36 @@
+{
+  "dataset": "ERP CORE",
+  "dataset_id": "nm000132",
+  "dataset_version": "1.1.1",
+  "dataset_doi": "10.82901/nemar.nm000132",
+  "subject": "sub-001",
+  "channel": "Fz",
+  "sample_rate_hz": 1024.0,
+  "contrast": "rare_minus_frequent",
+  "event_ids": {
+    "frequent": 80,
+    "rare": 70
+  },
+  "input_trials": {
+    "frequent": 785,
+    "rare": 200
+  },
+  "retained_trials": {
+    "frequent": 785,
+    "rare": 200
+  },
+  "filter_hz": [
+    0.1,
+    30
+  ],
+  "reference": "average of recorded EEG channels",
+  "reject_uv_peak_to_peak": 150,
+  "peak_window_ms": [
+    100,
+    250
+  ],
+  "detected_peak_latency_ms": 159.18,
+  "detected_peak_uv": -2.475,
+  "mne_version": "1.13.2",
+  "numpy_version": "2.4.5"
+}

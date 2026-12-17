@@ -1,0 +1,22 @@
+{
+  "accession": "nm000132",
+  "version": "1.1.1",
+  "recording": "sub-001_task-MMN",
+  "files": [
+    {
+      "name": "sub-001_task-MMN_eeg.set",
+      "url": "https://data.nemar.org/nm000132/v1.1.1/sub-001/eeg/sub-001_task-MMN_eeg.set",
+      "sha256": "ccc7c42a3549b043ee0a8f7cf68734e99dc7798ef17479309c8636ef45a0cfee"
+    },
+    {
+      "name": "sub-001_task-MMN_eeg.fdt",
+      "url": "https://data.nemar.org/nm000132/v1.1.1/sub-001/eeg/sub-001_task-MMN_eeg.fdt",
+      "sha256": "7c231d870bf97c3d9cc2127b44f56b52af1af5b26af6935b1f0969f74472e9f8"
+    },
+    {
+      "name": "sub-001_task-MMN_events.tsv",
+      "url": "https://data.nemar.org/nm000132/v1.1.1/sub-001/eeg/sub-001_task-MMN_events.tsv",
+      "sha256": "5e13abad8e205f769ee8dd344df4f56dd16710a74477debfc05f0d200670b25e"
+    }
+  ]
+}

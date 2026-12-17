@@ -1,0 +1,16 @@
+{
+  "title": "Brain Electrophysiological Recording during Olfactory Stimulation in Mild Cognitive Impairment and Alzheimer Disease Patients",
+  "provider": "Mendeley Data",
+  "identifier": "sgzbgwjfkr",
+  "version": 1,
+  "doi": "10.17632/sgzbgwjfkr.1",
+  "landing_page": "https://data.mendeley.com/datasets/sgzbgwjfkr/1",
+  "data_descriptor": "https://doi.org/10.1016/j.dib.2023.109289",
+  "license": "CC BY 4.0",
+  "channels": ["Fp1", "Fz", "Cz", "Pz"],
+  "participants": {
+    "alzheimer_disease": 13,
+    "amnestic_mild_cognitive_impairment": 7,
+    "healthy_older_adults": 15
+  }
+}

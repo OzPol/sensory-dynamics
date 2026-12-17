@@ -1,0 +1,10 @@
+[demo]
+seed = 42
+sample_rate_hz = 250
+trials_per_condition = 60
+pre_event_s = 0.2
+post_event_s = 0.5
+response_latency_s = 0.16
+response_width_s = 0.035
+response_amplitude_uv = -3.0
+noise_sd_uv = 3.0

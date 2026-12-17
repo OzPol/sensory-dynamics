@@ -1,0 +1,1 @@
+Read the root `AGENTS.md` for repository conventions. Begin research tasks with the current roadmap and the matching experiment card. Keep code, data provenance, public claims, and manuscript changes traceable to the same experiment record.
